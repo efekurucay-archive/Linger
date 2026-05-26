@@ -169,10 +169,10 @@ Rationale:
 - No crash reporting SDK (using Apple's native crash reporter via App Store Connect)
 
 ### Privacy Policy URL:
-`https://efekurucay.com/linger/privacy`
+`https://gist.github.com/efekurucay/a7ce94300c47c6f330702b91601fc341`
 
 ### Terms of Use URL:
-`https://efekurucay.com/linger/terms`
+`https://gist.github.com/efekurucay/c1a1a9dc31b57d73c4aaaca47e1710f5`
 
 ---
 

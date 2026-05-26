@@ -74,11 +74,11 @@ struct PaywallView: View {
             }
 
             HStack(spacing: Spacing.md) {
-                if let privacyURL = URL(string: "https://efekurucay.com/linger/privacy") {
+                if let privacyURL = URL(string: "https://gist.github.com/efekurucay/a7ce94300c47c6f330702b91601fc341") {
                     Link(String(localized: "about_privacy"), destination: privacyURL)
                 }
                 Text("·")
-                if let termsURL = URL(string: "https://efekurucay.com/linger/terms") {
+                if let termsURL = URL(string: "https://gist.github.com/efekurucay/c1a1a9dc31b57d73c4aaaca47e1710f5") {
                     Link(String(localized: "about_terms"), destination: termsURL)
                 }
             }

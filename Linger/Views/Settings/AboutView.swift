@@ -35,8 +35,8 @@ struct AboutView: View {
                     .frame(height: 0.5)
 
                 VStack(spacing: Spacing.md) {
-                    aboutLink("about_privacy", systemImage: "lock.shield", urlString: "https://efekurucay.com/linger/privacy")
-                    aboutLink("about_terms", systemImage: "doc.text", urlString: "https://efekurucay.com/linger/terms")
+                    aboutLink("about_privacy", systemImage: "lock.shield", urlString: "https://gist.github.com/efekurucay/a7ce94300c47c6f330702b91601fc341")
+                    aboutLink("about_terms", systemImage: "doc.text", urlString: "https://gist.github.com/efekurucay/c1a1a9dc31b57d73c4aaaca47e1710f5")
                     aboutLink("about_contact", systemImage: "envelope", urlString: "mailto:efekurucay24@gmail.com")
                 }
             }
