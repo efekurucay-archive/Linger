@@ -21,6 +21,10 @@ enum Category: String, CaseIterable, Codable {
         }
     }
 
+    var displayName: String {
+        String(localized: String.LocalizationValue(localizationKey))
+    }
+
     var localizationKey: String {
         "category_\(rawValue)"
     }

@@ -34,4 +34,32 @@ final class PurchaseIntent {
         self.createdAt = Date()
         self.decisionDate = Date().addingTimeInterval(TimeInterval(waitHours * 3600))
     }
+
+    var isPending: Bool {
+        decision == nil
+    }
+
+    var isReadyForDecision: Bool {
+        isPending && Date() >= decisionDate
+    }
+
+    var resolvedDecision: Decision? {
+        guard let decision else { return nil }
+        return Decision(rawValue: decision)
+    }
+
+    var resolvedCategory: Category? {
+        guard let category else { return nil }
+        return Category(rawValue: category)
+    }
+
+    var savedAmount: Double {
+        guard resolvedDecision == .skipped || resolvedDecision == .expired else { return 0 }
+        return amount
+    }
+
+    func markDecision(_ value: Decision) {
+        decision = value.rawValue
+        decidedAt = Date()
+    }
 }

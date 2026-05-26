@@ -2,6 +2,10 @@ import SwiftUI
 
 struct OnboardingPage2: View {
     var body: some View {
-        Text("OnboardingPage2 — FAZ 8")
+        OnboardingPageLayout(
+            symbolName: "arrow.triangle.branch",
+            titleKey: "onboarding_page2_title",
+            bodyKey: "onboarding_page2_body"
+        )
     }
 }
