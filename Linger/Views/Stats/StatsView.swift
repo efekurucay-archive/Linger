@@ -27,6 +27,7 @@ enum StatsPeriod: String, CaseIterable {
 }
 
 struct StatsView: View {
+    @Environment(\.modelContext) private var modelContext
     @Query(
         filter: #Predicate<PurchaseIntent> { $0.decision != nil }
     ) private var decidedIntents: [PurchaseIntent]
@@ -193,6 +194,20 @@ struct StatsView: View {
             .padding(.vertical, Spacing.xs)
         }
         .buttonStyle(.plain)
+        .contextMenu {
+            if intent.resolvedDecision == .skipped || intent.resolvedDecision == .expired {
+                Button {
+                    intentToConvert = intent
+                } label: {
+                    Label(String(localized: "stats_convert_confirm"), systemImage: "cart")
+                }
+            }
+            Button(role: .destructive) {
+                modelContext.delete(intent)
+            } label: {
+                Label(String(localized: "action_delete"), systemImage: "trash")
+            }
+        }
     }
 
     private func decisionLabel(_ intent: PurchaseIntent) -> LocalizedStringKey {

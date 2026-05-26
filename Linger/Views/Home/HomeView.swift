@@ -126,6 +126,13 @@ struct HomeView: View {
                     IntentRowView(intent: intent)
                 }
                 .buttonStyle(.plain)
+                .contextMenu {
+                    Button(role: .destructive) {
+                        deleteIntent(intent)
+                    } label: {
+                        Label(String(localized: "action_delete"), systemImage: "trash")
+                    }
+                }
                 .padding(.horizontal, Spacing.lg)
             }
 
@@ -181,6 +188,11 @@ struct HomeView: View {
     private func checkNotificationStatus() async {
         let status = await NotificationService.permissionStatus()
         notificationsDenied = status == .denied
+    }
+
+    private func deleteIntent(_ intent: PurchaseIntent) {
+        NotificationService.cancelReminder(for: intent.id)
+        modelContext.delete(intent)
     }
 
     private func expireOldIntents() {
