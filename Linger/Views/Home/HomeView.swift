@@ -36,14 +36,9 @@ struct HomeView: View {
                 fab
             }
             .background(Color.backgroundPrimary)
+            .navigationTitle(Text("home_title"))
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
-                ToolbarItem(placement: .topBarLeading) {
-                    Text("home_title")
-                        .font(.title2)
-                        .fontWeight(.medium)
-                        .foregroundStyle(Color.textPrimary)
-                }
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
                         showingSettings = true

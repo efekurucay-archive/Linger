@@ -74,9 +74,13 @@ struct PaywallView: View {
             }
 
             HStack(spacing: Spacing.md) {
-                Link("about_privacy", destination: URL(string: "https://efekurucay.com/linger/privacy")!)
+                if let privacyURL = URL(string: "https://efekurucay.com/linger/privacy") {
+                    Link(String(localized: "about_privacy"), destination: privacyURL)
+                }
                 Text("·")
-                Link("about_terms", destination: URL(string: "https://efekurucay.com/linger/terms")!)
+                if let termsURL = URL(string: "https://efekurucay.com/linger/terms") {
+                    Link(String(localized: "about_terms"), destination: termsURL)
+                }
             }
             .font(.caption)
             .foregroundStyle(Color.textTertiary)

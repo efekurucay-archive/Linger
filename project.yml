@@ -61,11 +61,16 @@ targets:
       - path: Linger/Extensions/Color+Tokens.swift
       - path: Linger/Views/Components/Spacing.swift
       - path: Linger/Services/ICloudService.swift
+    info:
+      path: Linger/Widget/Info.plist
+      properties:
+        CFBundleDisplayName: "Linger Widget"
+        NSExtension:
+          NSExtensionPointIdentifier: com.apple.widgetkit-extension
     settings:
       base:
         PRODUCT_BUNDLE_IDENTIFIER: com.efekurucay.linger.widget
-        INFOPLIST_KEY_CFBundleDisplayName: "Linger Widget"
-        INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier: "com.apple.widgetkit-extension"
+        GENERATE_INFOPLIST_FILE: false
     entitlements:
       path: Linger/Widget/LingerWidget.entitlements
       properties:

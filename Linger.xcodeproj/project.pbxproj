@@ -140,6 +140,7 @@
 		C9450C4F800985D635BD9DCD /* DecisionResultView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = DecisionResultView.swift; sourceTree = "<group>"; };
 		CFC20F3EC4C70EFED607DCD4 /* AppDelegate.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppDelegate.swift; sourceTree = "<group>"; };
 		D09A2F8D5A389735221BEDD1 /* LingerTextField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingerTextField.swift; sourceTree = "<group>"; };
+		DCF8BF041CCDD38A23F7DD29 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist; path = Info.plist; sourceTree = "<group>"; };
 		DD91EB2437A6FBE372E84C61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E56365820F104E0E3A6CA4AE /* IntentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentRowView.swift; sourceTree = "<group>"; };
 		E993005668D0CE53311A4BE3 /* LingerWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LingerWidget.entitlements; sourceTree = "<group>"; };
@@ -274,6 +275,7 @@
 		54AEAB4A5098FC2FE559B04A /* Widget */ = {
 			isa = PBXGroup;
 			children = (
+				DCF8BF041CCDD38A23F7DD29 /* Info.plist */,
 				E993005668D0CE53311A4BE3 /* LingerWidget.entitlements */,
 				F5C732B9A4BFAE33FE517CE8 /* LingerWidget.swift */,
 				53F6D14CEAAE299847000EF7 /* LingerWidgetBundle.swift */,
@@ -677,6 +679,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Linger/Linger.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Linger/Widget/Info.plist;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
@@ -698,6 +701,7 @@
 				ASSETCATALOG_COMPILER_APPICON_NAME = AppIcon;
 				CODE_SIGN_ENTITLEMENTS = Linger/Linger.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
+				INFOPLIST_FILE = Linger/Widget/Info.plist;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
@@ -717,8 +721,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Linger/Widget/LingerWidget.entitlements;
-				INFOPLIST_KEY_CFBundleDisplayName = "Linger Widget";
-				INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Linger/Widget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
@@ -735,8 +739,8 @@
 			isa = XCBuildConfiguration;
 			buildSettings = {
 				CODE_SIGN_ENTITLEMENTS = Linger/Widget/LingerWidget.entitlements;
-				INFOPLIST_KEY_CFBundleDisplayName = "Linger Widget";
-				INFOPLIST_KEY_NSExtension_NSExtensionPointIdentifier = "com.apple.widgetkit-extension";
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = Linger/Widget/Info.plist;
 				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
 				LD_RUNPATH_SEARCH_PATHS = (
 					"$(inherited)",
