@@ -32,6 +32,7 @@ struct StatsView: View {
     ) private var decidedIntents: [PurchaseIntent]
 
     @State private var selectedPeriod: StatsPeriod = .thisMonth
+    @State private var intentToConvert: PurchaseIntent?
 
     private var filteredIntents: [PurchaseIntent] {
         guard let start = selectedPeriod.startDate else { return decidedIntents }
@@ -68,6 +69,26 @@ struct StatsView: View {
         .background(Color.backgroundPrimary)
         .navigationTitle(Text("stats_title"))
         .navigationBarTitleDisplayMode(.inline)
+        .alert("stats_convert_title", isPresented: Binding(
+            get: { intentToConvert != nil },
+            set: { if !$0 { intentToConvert = nil } }
+        )) {
+            Button(String(localized: "stats_convert_confirm"), role: .destructive) {
+                if let intent = intentToConvert {
+                    intent.markDecision(.bought)
+                    intentToConvert = nil
+                }
+            }
+            Button(String(localized: "add_cancel"), role: .cancel) {
+                intentToConvert = nil
+            }
+        } message: {
+            if let intent = intentToConvert {
+                Text(String(format: String(localized: "stats_convert_message"),
+                            intent.itemName,
+                            intent.amount.formattedCurrency(code: intent.currencyCode)))
+            }
+        }
     }
 
     private var periodPicker: some View {
@@ -129,42 +150,49 @@ struct StatsView: View {
     }
 
     private func historyRow(_ intent: PurchaseIntent) -> some View {
-        HStack {
-            if let category = intent.resolvedCategory {
-                Image(systemName: category.symbolName)
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .foregroundStyle(Color.accent)
-                    .frame(width: 24)
+        Button {
+            if intent.resolvedDecision == .skipped || intent.resolvedDecision == .expired {
+                intentToConvert = intent
             }
+        } label: {
+            HStack {
+                if let category = intent.resolvedCategory {
+                    Image(systemName: category.symbolName)
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                        .foregroundStyle(Color.accent)
+                        .frame(width: 24)
+                }
 
-            VStack(alignment: .leading, spacing: 2) {
-                Text(intent.itemName)
-                    .font(.body)
-                    .foregroundStyle(Color.textPrimary)
-                    .lineLimit(1)
+                VStack(alignment: .leading, spacing: 2) {
+                    Text(intent.itemName)
+                        .font(.body)
+                        .foregroundStyle(Color.textPrimary)
+                        .lineLimit(1)
 
-                if let decidedAt = intent.decidedAt {
-                    Text(decidedAt.formatted(date: .abbreviated, time: .shortened))
+                    if let decidedAt = intent.decidedAt {
+                        Text(decidedAt.formatted(date: .abbreviated, time: .shortened))
+                            .font(.caption)
+                            .foregroundStyle(Color.textTertiary)
+                    }
+                }
+
+                Spacer()
+
+                VStack(alignment: .trailing, spacing: 2) {
+                    Text(intent.amount.formattedCurrency(code: intent.currencyCode))
+                        .font(.subheadline)
+                        .fontWeight(.medium)
+                        .foregroundStyle(Color.textPrimary)
+
+                    Text(decisionLabel(intent))
                         .font(.caption)
-                        .foregroundStyle(Color.textTertiary)
+                        .foregroundStyle(decisionColor(intent))
                 }
             }
-
-            Spacer()
-
-            VStack(alignment: .trailing, spacing: 2) {
-                Text(intent.amount.formattedCurrency(code: intent.currencyCode))
-                    .font(.subheadline)
-                    .fontWeight(.medium)
-                    .foregroundStyle(Color.textPrimary)
-
-                Text(decisionLabel(intent))
-                    .font(.caption)
-                    .foregroundStyle(decisionColor(intent))
-            }
+            .padding(.vertical, Spacing.xs)
         }
-        .padding(.vertical, Spacing.xs)
+        .buttonStyle(.plain)
     }
 
     private func decisionLabel(_ intent: PurchaseIntent) -> LocalizedStringKey {
