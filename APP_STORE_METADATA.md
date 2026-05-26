@@ -250,7 +250,7 @@ iCloud account and is not accessible to the developer.
 
 Linger does not use any third-party analytics, advertising, or tracking frameworks.
 
-Contact: efekurucay24@gmail.com
+Contact: contact@efekurucay.com
 ```
 
 ## Terms of Use (minimal, host at your URL)
@@ -270,5 +270,5 @@ features. Refund requests are handled through Apple.
 
 These terms may be updated. Continued use constitutes acceptance.
 
-Contact: efekurucay24@gmail.com
+Contact: contact@efekurucay.com
 ```
