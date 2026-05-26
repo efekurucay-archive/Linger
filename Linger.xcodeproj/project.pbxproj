@@ -12,6 +12,8 @@
 		0986DE05C1FE08133537FA42 /* LingerWidgetBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 53F6D14CEAAE299847000EF7 /* LingerWidgetBundle.swift */; };
 		126287E366527CE996A9720C /* EmptyStateView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 16A0168BCA381F831353650B /* EmptyStateView.swift */; };
 		193AF0BF2B93398625203728 /* LingerCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8EBE282841170501986AB583 /* LingerCard.swift */; };
+		1956A371F9880C360FC68979 /* LiveActivityService.swift in Sources */ = {isa = PBXBuildFile; fileRef = EBF91A92BB4FBB6D8F71185B /* LiveActivityService.swift */; };
+		2059038EE3153429EE8E24EB /* LingerShortcuts.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D66E22167921DDBA77649C6 /* LingerShortcuts.swift */; };
 		23996AAEECD6A867818E75A9 /* Color+Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D6270CA6139EB84C86BE9C /* Color+Tokens.swift */; };
 		24BD8B7B15A73DE302FF048A /* ICloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649271575374C330A4852184 /* ICloudService.swift */; };
 		281292C348B697F1866CCF6E /* IntentRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = E56365820F104E0E3A6CA4AE /* IntentRowView.swift */; };
@@ -26,6 +28,7 @@
 		5E88F4D766DFEC419F5C5271 /* OnboardingView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92D6A8F8543FD847F2E9D2C4 /* OnboardingView.swift */; };
 		606A86337CA1F712A4B1A3A9 /* Category.swift in Sources */ = {isa = PBXBuildFile; fileRef = F8B8494E42776AF995A5DE08 /* Category.swift */; };
 		62B322DA8C1557EABC2B92E4 /* CategoryBreakdown.swift in Sources */ = {isa = PBXBuildFile; fileRef = A8DBBFDFB696401006472E93 /* CategoryBreakdown.swift */; };
+		753B138A9EA012E599D014B6 /* LingerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5521264B86362F60D6DCA2F /* LingerActivityAttributes.swift */; };
 		78329F41BEE465B3624C9DEE /* Double+Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = F058368948D770D18B6CCB2B /* Double+Currency.swift */; };
 		7DBAA9BDF678E0F2903C8751 /* ModelTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 102A06E81706C717FF36464D /* ModelTests.swift */; };
 		806F1E644DA975E28D3BEC64 /* Date+Linger.swift in Sources */ = {isa = PBXBuildFile; fileRef = B3A7B2258EF418F690AFF0D1 /* Date+Linger.swift */; };
@@ -43,12 +46,15 @@
 		ADBEDE05FB3BE1ECBBBDEA17 /* Color+Tokens.swift in Sources */ = {isa = PBXBuildFile; fileRef = 28D6270CA6139EB84C86BE9C /* Color+Tokens.swift */; };
 		B2C2009EB55BF3B4DA048D67 /* StoreService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5BA941D20E61A59AE8170AB2 /* StoreService.swift */; };
 		B77007E1907EBF571C9B4686 /* DateTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8E1C48FEEFD5C8F3709A541E /* DateTests.swift */; };
+		B94BC6397D1B0739487882E7 /* LingerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69711AE9BB017B67CA0C9931 /* LingerLiveActivity.swift */; };
 		BAA6D2C72B5B3A02D795A97B /* Double+Currency.swift in Sources */ = {isa = PBXBuildFile; fileRef = F058368948D770D18B6CCB2B /* Double+Currency.swift */; };
 		BDC9EBBA70B7FCD78DFFB63C /* OnboardingPage2.swift in Sources */ = {isa = PBXBuildFile; fileRef = 78C5A6EF40040BA0C5B81C59 /* OnboardingPage2.swift */; };
+		BE61F214512563E18CBC6298 /* LingerActivityAttributes.swift in Sources */ = {isa = PBXBuildFile; fileRef = F5521264B86362F60D6DCA2F /* LingerActivityAttributes.swift */; };
 		BECBCD7023013AD6846FB68D /* PurchaseIntent.swift in Sources */ = {isa = PBXBuildFile; fileRef = 98768F234EE29374A40705D6 /* PurchaseIntent.swift */; };
 		C0884F44BB6E68FA62684070 /* DecisionResultView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C9450C4F800985D635BD9DCD /* DecisionResultView.swift */; };
 		C57C2DEFAD2342DDA0D2B050 /* OnboardingPage1.swift in Sources */ = {isa = PBXBuildFile; fileRef = F52F9D6E343DA60F24B31674 /* OnboardingPage1.swift */; };
 		C5E994FA1E9AA9F8A09A930F /* ICloudService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 649271575374C330A4852184 /* ICloudService.swift */; };
+		C8B2803D2961AC2E6AD6350B /* LingerLiveActivity.swift in Sources */ = {isa = PBXBuildFile; fileRef = 69711AE9BB017B67CA0C9931 /* LingerLiveActivity.swift */; };
 		C938AD9925587113E0298585 /* Spacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 510002D78A63FBB41DB0702E /* Spacing.swift */; };
 		CB0EBD9F3E3E7F472D9AC202 /* LingerStepper.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5B59AE9428805417C98660AB /* LingerStepper.swift */; };
 		CB5FFB57EE820705057E6AD1 /* Decision.swift in Sources */ = {isa = PBXBuildFile; fileRef = A4345CC597FE837DAC495AF3 /* Decision.swift */; };
@@ -120,6 +126,8 @@
 		5BA941D20E61A59AE8170AB2 /* StoreService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = StoreService.swift; sourceTree = "<group>"; };
 		5CFDD9E2DB2CF76D8588194E /* Linger.app */ = {isa = PBXFileReference; includeInIndex = 0; lastKnownFileType = wrapper.application; path = Linger.app; sourceTree = BUILT_PRODUCTS_DIR; };
 		649271575374C330A4852184 /* ICloudService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = ICloudService.swift; sourceTree = "<group>"; };
+		69711AE9BB017B67CA0C9931 /* LingerLiveActivity.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingerLiveActivity.swift; sourceTree = "<group>"; };
+		6D66E22167921DDBA77649C6 /* LingerShortcuts.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingerShortcuts.swift; sourceTree = "<group>"; };
 		78C5A6EF40040BA0C5B81C59 /* OnboardingPage2.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage2.swift; sourceTree = "<group>"; };
 		7AAC8C98E574768F492E798E /* PaywallView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallView.swift; sourceTree = "<group>"; };
 		7AE21DEBFF607168EEDBF0AF /* NavigationCoordinator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NavigationCoordinator.swift; sourceTree = "<group>"; };
@@ -144,8 +152,10 @@
 		DD91EB2437A6FBE372E84C61 /* Assets.xcassets */ = {isa = PBXFileReference; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		E56365820F104E0E3A6CA4AE /* IntentRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = IntentRowView.swift; sourceTree = "<group>"; };
 		E993005668D0CE53311A4BE3 /* LingerWidget.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = LingerWidget.entitlements; sourceTree = "<group>"; };
+		EBF91A92BB4FBB6D8F71185B /* LiveActivityService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveActivityService.swift; sourceTree = "<group>"; };
 		F058368948D770D18B6CCB2B /* Double+Currency.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = "Double+Currency.swift"; sourceTree = "<group>"; };
 		F52F9D6E343DA60F24B31674 /* OnboardingPage1.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = OnboardingPage1.swift; sourceTree = "<group>"; };
+		F5521264B86362F60D6DCA2F /* LingerActivityAttributes.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingerActivityAttributes.swift; sourceTree = "<group>"; };
 		F5C732B9A4BFAE33FE517CE8 /* LingerWidget.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LingerWidget.swift; sourceTree = "<group>"; };
 		F8B8494E42776AF995A5DE08 /* Category.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = Category.swift; sourceTree = "<group>"; };
 		F9E6FD225E174C09787FA437 /* PaywallFeatureRow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = PaywallFeatureRow.swift; sourceTree = "<group>"; };
@@ -168,6 +178,7 @@
 			children = (
 				CFC20F3EC4C70EFED607DCD4 /* AppDelegate.swift */,
 				0C9EB02940581093878C96E7 /* LingerApp.swift */,
+				6D66E22167921DDBA77649C6 /* LingerShortcuts.swift */,
 				7AE21DEBFF607168EEDBF0AF /* NavigationCoordinator.swift */,
 			);
 			path = App;
@@ -262,6 +273,7 @@
 				4ECEB15E3D89115D59A30BD9 /* Linger.entitlements */,
 				064B93DEC416036EE3DCCB97 /* App */,
 				2C8E6D7F185ED767071D0D1E /* Extensions */,
+				948A58BB6BD1717C91BF41B2 /* LiveActivity */,
 				1C1A7E3AEE5F9C837CA6989E /* Models */,
 				3AFF7EB562EC63C90415D5ED /* Resources */,
 				5ADFC2F984C6643B23862E68 /* Services */,
@@ -288,6 +300,7 @@
 			children = (
 				489E3990AF9865D37AB7F701 /* HapticsService.swift */,
 				649271575374C330A4852184 /* ICloudService.swift */,
+				EBF91A92BB4FBB6D8F71185B /* LiveActivityService.swift */,
 				BF221B2AA31FC1677CCD5B4C /* NotificationService.swift */,
 				5BA941D20E61A59AE8170AB2 /* StoreService.swift */,
 			);
@@ -312,6 +325,15 @@
 				A1E68F893B8533F9176EDC6C /* SettingsView.swift */,
 			);
 			path = Settings;
+			sourceTree = "<group>";
+		};
+		948A58BB6BD1717C91BF41B2 /* LiveActivity */ = {
+			isa = PBXGroup;
+			children = (
+				F5521264B86362F60D6DCA2F /* LingerActivityAttributes.swift */,
+				69711AE9BB017B67CA0C9931 /* LingerLiveActivity.swift */,
+			);
+			path = LiveActivity;
 			sourceTree = "<group>";
 		};
 		AE51D048BE825D2D13200043 /* Home */ = {
@@ -505,11 +527,15 @@
 				24BD8B7B15A73DE302FF048A /* ICloudService.swift in Sources */,
 				FB15983706CAA5839FAFECF4 /* ICloudSyncToggle.swift in Sources */,
 				281292C348B697F1866CCF6E /* IntentRowView.swift in Sources */,
+				BE61F214512563E18CBC6298 /* LingerActivityAttributes.swift in Sources */,
 				EF22CF6D062F6786652F7BB8 /* LingerApp.swift in Sources */,
 				EDEF445CA062C4BDC63BE64E /* LingerButton.swift in Sources */,
 				193AF0BF2B93398625203728 /* LingerCard.swift in Sources */,
+				B94BC6397D1B0739487882E7 /* LingerLiveActivity.swift in Sources */,
+				2059038EE3153429EE8E24EB /* LingerShortcuts.swift in Sources */,
 				CB0EBD9F3E3E7F472D9AC202 /* LingerStepper.swift in Sources */,
 				CC87143FB1FBED03D7BF3012 /* LingerTextField.swift in Sources */,
+				1956A371F9880C360FC68979 /* LiveActivityService.swift in Sources */,
 				9E8C3128E17B1827D8837FA8 /* NavigationCoordinator.swift in Sources */,
 				ED457309D7FFC91C3DFEF948 /* NotificationService.swift in Sources */,
 				D8D104C02A8140B11F633B3E /* NotificationSettings.swift in Sources */,
@@ -548,6 +574,8 @@
 				CB5FFB57EE820705057E6AD1 /* Decision.swift in Sources */,
 				BAA6D2C72B5B3A02D795A97B /* Double+Currency.swift in Sources */,
 				C5E994FA1E9AA9F8A09A930F /* ICloudService.swift in Sources */,
+				753B138A9EA012E599D014B6 /* LingerActivityAttributes.swift in Sources */,
+				C8B2803D2961AC2E6AD6350B /* LingerLiveActivity.swift in Sources */,
 				EC2B073823FE7D7DFF2E0832 /* LingerWidget.swift in Sources */,
 				0986DE05C1FE08133537FA42 /* LingerWidgetBundle.swift in Sources */,
 				575C168AE976A14216919B97 /* PurchaseIntent.swift in Sources */,
@@ -680,6 +708,7 @@
 				CODE_SIGN_ENTITLEMENTS = Linger/Linger.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Linger/Widget/Info.plist;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;
@@ -702,6 +731,7 @@
 				CODE_SIGN_ENTITLEMENTS = Linger/Linger.entitlements;
 				CODE_SIGN_IDENTITY = "iPhone Developer";
 				INFOPLIST_FILE = Linger/Widget/Info.plist;
+				INFOPLIST_KEY_NSSupportsLiveActivities = YES;
 				INFOPLIST_KEY_UILaunchScreen_Generation = YES;
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad = "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight";
 				INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone = UIInterfaceOrientationPortrait;

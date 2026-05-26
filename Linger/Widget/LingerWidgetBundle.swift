@@ -5,5 +5,6 @@ import SwiftUI
 struct LingerWidgetBundle: WidgetBundle {
     var body: some Widget {
         LingerWidget()
+        LingerLiveActivity()
     }
 }

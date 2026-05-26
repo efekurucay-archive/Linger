@@ -67,12 +67,14 @@ struct DecisionView: View {
 
                 LingerButton(String(localized: "decision_bought_button"), style: .secondary) {
                     intent.markDecision(.bought)
+                    LiveActivityService.endActivity(for: intent.id)
                     HapticsService.light()
                     dismiss()
                 }
 
                 LingerButton(String(localized: "decision_skipped_button"), style: .primary) {
                     intent.markDecision(.skipped)
+                    LiveActivityService.endActivity(for: intent.id)
                     HapticsService.success()
                     showingResult = true
                 }

@@ -120,9 +120,19 @@ struct StatsView: View {
     private var summarySection: some View {
         Group {
             if filteredIntents.isEmpty {
-                Text("stats_empty")
-                    .font(.body)
-                    .foregroundStyle(Color.textTertiary)
+                VStack(spacing: Spacing.sm) {
+                    Image(systemName: "chart.bar")
+                        .font(.system(size: 32))
+                        .foregroundStyle(Color.textTertiary)
+                    Text("stats_empty")
+                        .font(.body)
+                        .foregroundStyle(Color.textTertiary)
+                    Text("stats_empty_hint")
+                        .font(.subheadline)
+                        .foregroundStyle(Color.textTertiary)
+                }
+                .frame(maxWidth: .infinity)
+                .padding(.vertical, Spacing.xl)
             } else {
                 Text(String(format: String(localized: "stats_decisions_summary"), skippedCount, boughtCount))
                     .font(.body)

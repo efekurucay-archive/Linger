@@ -108,6 +108,10 @@ struct HomeView: View {
                 }
             }
         }
+        .refreshable {
+            await checkNotificationStatus()
+            expireOldIntents()
+        }
     }
 
     private var intentList: some View {
@@ -142,6 +146,7 @@ struct HomeView: View {
 
     private var fab: some View {
         Button {
+            HapticsService.light()
             showingAddSheet = true
         } label: {
             Image(systemName: "plus")

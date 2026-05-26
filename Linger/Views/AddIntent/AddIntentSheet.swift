@@ -156,6 +156,7 @@ struct AddIntentSheet: View {
 
         modelContext.insert(intent)
         NotificationService.scheduleReminder(for: intent)
+        LiveActivityService.startActivity(for: intent)
         HapticsService.light()
 
         Task {
