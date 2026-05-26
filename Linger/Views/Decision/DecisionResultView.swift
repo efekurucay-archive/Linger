@@ -23,7 +23,7 @@ struct DecisionResultView: View {
                 .foregroundStyle(Color.textPrimary)
                 .opacity(appeared ? 1 : 0)
 
-            Text("decision_result_amount \(amount.formattedCurrency(code: currencyCode))")
+            Text(String(format: String(localized: "decision_result_amount"), amount.formattedCurrency(code: currencyCode)))
                 .font(.body)
                 .foregroundStyle(Color.textSecondary)
                 .opacity(appeared ? 1 : 0)

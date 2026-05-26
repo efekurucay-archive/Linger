@@ -16,12 +16,12 @@ struct NotificationSettings: View {
 
                 if quietHoursEnabled {
                     Stepper(value: $quietHoursStart, in: 0...23) {
-                        Text("settings_quiet_start \(quietHoursStart):00")
+                        Text(String(format: String(localized: "settings_quiet_start"), quietHoursStart))
                             .foregroundStyle(Color.textPrimary)
                     }
 
                     Stepper(value: $quietHoursEnd, in: 0...23) {
-                        Text("settings_quiet_end \(quietHoursEnd):00")
+                        Text(String(format: String(localized: "settings_quiet_end"), quietHoursEnd))
                             .foregroundStyle(Color.textPrimary)
                     }
                 }

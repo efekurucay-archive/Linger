@@ -22,16 +22,19 @@ extension Date {
             let timeString = formatter.string(from: self)
 
             if Calendar.current.isDateInTomorrow(self) {
-                return String(localized: "home_time_tomorrow_at \(timeString)")
+                let format = String(localized: "home_time_tomorrow_at")
+                return String(format: format, timeString)
             }
             return self.formatted(date: .abbreviated, time: .shortened)
         }
 
         if hours > 0 {
-            return String(localized: "home_time_hours_remaining \(hours)")
+            let format = String(localized: "home_time_hours_remaining")
+            return String(format: format, hours)
         }
 
-        return String(localized: "home_time_minutes_remaining \(minutes)")
+        let format = String(localized: "home_time_minutes_remaining")
+        return String(format: format, minutes)
     }
 
     var relativeCreationText: String {
@@ -41,11 +44,13 @@ extension Date {
         let timeString = formatter.string(from: self)
 
         if Calendar.current.isDateInYesterday(self) {
-            return String(localized: "decision_added_yesterday \(timeString)")
+            let format = String(localized: "decision_added_yesterday")
+            return String(format: format, timeString)
         }
 
         if Calendar.current.isDateInToday(self) {
-            return String(localized: "decision_added_today \(timeString)")
+            let format = String(localized: "decision_added_today")
+            return String(format: format, timeString)
         }
 
         return self.formatted(date: .abbreviated, time: .shortened)

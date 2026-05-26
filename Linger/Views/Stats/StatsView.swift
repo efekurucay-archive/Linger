@@ -102,7 +102,7 @@ struct StatsView: View {
                     .font(.body)
                     .foregroundStyle(Color.textTertiary)
             } else {
-                Text("stats_decisions_summary \(skippedCount) \(boughtCount)")
+                Text(String(format: String(localized: "stats_decisions_summary"), skippedCount, boughtCount))
                     .font(.body)
                     .foregroundStyle(Color.textSecondary)
             }

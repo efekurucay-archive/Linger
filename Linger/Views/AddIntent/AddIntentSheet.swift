@@ -79,7 +79,7 @@ struct AddIntentSheet: View {
                                 .font(.body)
                                 .foregroundStyle(Color.textPrimary)
                             Spacer()
-                            Text(String(localized: "add_wait_fixed \(24)"))
+                            Text(String(format: String(localized: "add_wait_fixed"), 24))
                                 .font(.body)
                                 .foregroundStyle(Color.textSecondary)
                         }
