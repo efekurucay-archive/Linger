@@ -1,0 +1,53 @@
+name: Linger
+options:
+  bundleIdPrefix: com.efekurucay
+  deploymentTarget:
+    iOS: "17.0"
+  xcodeVersion: "16.0"
+  defaultConfig: Debug
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+
+settings:
+  base:
+    SWIFT_VERSION: "5.10"
+    GENERATE_INFOPLIST_FILE: true
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: 1
+    DEVELOPMENT_TEAM: ""
+    INFOPLIST_KEY_CFBundleDisplayName: "Linger"
+
+targets:
+  Linger:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Linger
+        excludes:
+          - Widget/**
+          - Tests/**
+    resources:
+      - path: Linger/Resources
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.efekurucay.linger
+        INFOPLIST_KEY_UILaunchScreen_Generation: true
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPhone: "UIInterfaceOrientationPortrait"
+        INFOPLIST_KEY_UISupportedInterfaceOrientations_iPad: "UIInterfaceOrientationPortrait UIInterfaceOrientationLandscapeLeft UIInterfaceOrientationLandscapeRight"
+        SWIFT_EMIT_LOC_STRINGS: true
+
+  LingerTests:
+    type: bundle.unit-test
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: Linger/Tests
+    dependencies:
+      - target: Linger
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.efekurucay.linger.tests
+        TEST_HOST: "$(BUILT_PRODUCTS_DIR)/Linger.app/$(BUNDLE_EXECUTABLE_FOLDER_PATH)/Linger"
+        BUNDLE_LOADER: "$(TEST_HOST)"
+
