@@ -1,6 +1,12 @@
 import SwiftUI
 import SwiftData
 
+enum HomeDestination: Hashable {
+    case settings
+    case stats
+    case decision(PurchaseIntent)
+}
+
 struct HomeView: View {
     @Environment(\.modelContext) private var modelContext
     @Query(
@@ -11,10 +17,8 @@ struct HomeView: View {
     @Query private var allIntents: [PurchaseIntent]
 
     @State private var showingAddSheet = false
-    @State private var showingSettings = false
-    @State private var showingStats = false
     @State private var notificationsDenied = false
-    @State private var navigationPath = NavigationPath()
+    @State private var path: [HomeDestination] = []
 
     private let coordinator = NavigationCoordinator.shared
 
@@ -30,7 +34,7 @@ struct HomeView: View {
     }
 
     var body: some View {
-        NavigationStack(path: $navigationPath) {
+        NavigationStack(path: $path) {
             ZStack(alignment: .bottomTrailing) {
                 mainContent
                 fab
@@ -41,7 +45,7 @@ struct HomeView: View {
             .toolbar {
                 ToolbarItem(placement: .topBarTrailing) {
                     Button {
-                        showingSettings = true
+                        path.append(.settings)
                     } label: {
                         Image(systemName: "gearshape")
                             .font(.body)
@@ -53,14 +57,15 @@ struct HomeView: View {
             .sheet(isPresented: $showingAddSheet) {
                 AddIntentSheet()
             }
-            .navigationDestination(isPresented: $showingSettings) {
-                SettingsView()
-            }
-            .navigationDestination(isPresented: $showingStats) {
-                StatsView()
-            }
-            .navigationDestination(for: PurchaseIntent.self) { intent in
-                DecisionView(intent: intent)
+            .navigationDestination(for: HomeDestination.self) { destination in
+                switch destination {
+                case .settings:
+                    SettingsView()
+                case .stats:
+                    StatsView()
+                case .decision(let intent):
+                    DecisionView(intent: intent)
+                }
             }
             .task {
                 await checkNotificationStatus()
@@ -79,7 +84,7 @@ struct HomeView: View {
         ScrollView {
             VStack(alignment: .leading, spacing: 0) {
                 HeaderView(savedAmount: savedThisMonth, currencyCode: currencyCode) {
-                    showingStats = true
+                    path.append(.stats)
                 }
                 .padding(.horizontal, Spacing.lg)
                 .padding(.top, Spacing.md)
@@ -116,7 +121,7 @@ struct HomeView: View {
 
             ForEach(pendingIntents) { intent in
                 Button {
-                    navigationPath.append(intent)
+                    path.append(.decision(intent))
                 } label: {
                     IntentRowView(intent: intent)
                 }
@@ -190,7 +195,7 @@ struct HomeView: View {
         coordinator.pendingIntentID = nil
 
         if let intent = pendingIntents.first(where: { $0.id == intentID }) {
-            navigationPath.append(intent)
+            path.append(.decision(intent))
         }
     }
 }

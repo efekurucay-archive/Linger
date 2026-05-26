@@ -82,12 +82,13 @@ struct DecisionView: View {
         .background(Color.backgroundPrimary)
         .navigationBarBackButtonHidden(showingResult)
         .fullScreenCover(isPresented: $showingResult) {
-            dismiss()
-        } content: {
             DecisionResultView(
                 amount: intent.amount,
                 currencyCode: intent.currencyCode
-            )
+            ) {
+                showingResult = false
+                dismiss()
+            }
         }
     }
 }

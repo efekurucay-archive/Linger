@@ -1,9 +1,9 @@
 import SwiftUI
 
 struct DecisionResultView: View {
-    @Environment(\.dismiss) private var dismiss
     let amount: Double
     let currencyCode: String
+    let onComplete: () -> Void
 
     @State private var appeared = false
 
@@ -38,7 +38,7 @@ struct DecisionResultView: View {
                 appeared = true
             }
             DispatchQueue.main.asyncAfter(deadline: .now() + 2.5) {
-                dismiss()
+                onComplete()
             }
         }
     }
